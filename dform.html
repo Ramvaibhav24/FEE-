@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>form</title>
+</head>
+<body>
+    <form action="" id="joinform">
+        <label for="Name" >Name (mustfill)</label>
+        <input type="text"id="name"  required minlength="3"><br>
+        <label for="email">Email (must look like email)</label>
+        <input type="email"id="email" required><br>
+        <label for="age" >Age (must be over 18)</label>
+        <input type="number"id="age" min="18"><br>
+        <button type="submit">Join</button>  
+    </form>
+    <div id="output"></div>
+    <script>
+        // //prevent default
+        // document.querySelector("#joinform").addEventListener("submit",
+        //     function(e){
+        //         e.preventDefault();
+        //         const name=document.getElementById("name").value
+        //         const email=document.getElementById("email").value
+        //         const age= document.getElementById("age").value
+        //         document.getElementById("output").innerHTML=
+        //         `<p>Name:${name}</p>
+        //         <p>Email:${email}</p>
+        //         <p>Age:${age}</p>`
+        //     }
+        // )
+        document.querySelector("#joinform").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            const factor = ["name", "email", "age"];
+            let tableHTML = "<table border='1' cellpadding='5'><tr><th>Field</th><th>Value</th></tr>";
+
+            factor.forEach(function(fieldId) {
+                const value = document.getElementById(fieldId).value;
+                tableHTML += `<tr><td>${fieldId.charAt(0).toUpperCase() + fieldId.slice(1)}</td><td>${value}</td></tr>`;
+            });
+
+            tableHTML += "</table>";
+            document.getElementById("output").innerHTML = tableHTML;
+        });
+    </script>
+</body>
+</html>

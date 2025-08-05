@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Counter</h1>
+    <p id="display">0</p>
+    <button id="increment">increment</button>
+    <button id="decrement">Decrement</button>
+    <button id="reset">reset</button>
+    <script>
+        let inc = document.getElementById("increment")
+        let dec=document.getElementById("decrement")
+        let res=document.getElementById("reset")
+        let a=0;
+        const display=document.getElementById("display")
+        function update(){
+            display.innerHTML=a
+        }
+        inc.addEventListener("click",()=>{
+            a++
+           update()
+        })
+        dec.addEventListener("click",()=>{
+            a--
+            update()
+        })
+        res.addEventListener("click",()=>{
+            a=0
+           update()
+        })
+
+    </script>
+</body>
+</html>

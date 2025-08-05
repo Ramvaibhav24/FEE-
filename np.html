@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <nav>
+        <button id="light">light</button>
+        <button id="dark">dark</button>
+    </nav>
+    <h1 id="heading">DOM manipulation</h1>
+    <button class="btn">hello</button>
+    <button class="btn">login</button>
+    <h1 id="textcontent">heading</h1>
+    <div id="root"></div>
+    <button onclick="alert('button clicked througo inline')">Submit</button>
+    <button id="btn1">submit1</button>
+    <button id="btn2">submit2</button>   
+    </br>
+    <button id="btn3">event</button>
+    <br>
+    <button id="bn">add alert</button>
+    <button id="remove">remove alert</button>
+    
+    <script>
+        // let heading = document.getElementsByTagName("h1")
+        // heading[0].style.color="red"
+        // let heading = document.querySelector("h1")
+        // heading.style.color="red"
+        // let heading=document.querySelectorAll("#heading")
+        // heading.forEach((item)=>{
+        //     item.style.color="red"
+        //     item.style.backgroundColor="aqua"
+        // })
+        // const button=document.getElementsByClassName("btn")
+        // for(let i=0;i<=heading.length;i++){
+        // button[i].style.backgroundColor="blue"
+        // button[i].style.color="white"
+        // button[i].style.height="40px"
+        // button[i].style.width="90px"}
+        // button[1].style.backgroundColor="blue"
+        // button[1].style.color="white"
+        // button[1].style.height="40px"
+        // button[1].style.width="90px"
+        let body=document.querySelector('body')
+        let btn1=document.getElementById('btn1')
+        btn1.onclick=function(){
+            alert("clicked through the onclick method")
+        }
+        let btn2=document.getElementById('btn2')
+        btn2.addEventListener("click",()=>{
+            console.log("clicked through add event listoner")
+        })
+
+        let text=document.getElementById("textcontent")
+        // text.textContent="headinge33"
+        let light=document.getElementById("light")
+        light.onclick=function(){
+        body.style.backgroundColor="white"}
+        let dark=document.getElementById("dark")
+        dark.onclick=function(){
+        body.style.backgroundColor="black"}
+        text.innerHTML="<p>headinge3dddd3</p>"
+        let addElement=document.getElementById("root")
+        let create=document.createElement("div")
+        create.setAttribute("id","head")
+        create.innerHTML="<p>this is created through dynamic</p>"
+        addElement.appendChild(create)
+        let btn3=document.getElementById("btn3")
+        btn3.addEventListener("click",()=>{
+            console.log(event.type)
+            console.log(event.target)
+        })
+        function add(){
+            alert("hello")
+        }
+        let bn=document.getElementById("bn")
+        bn.addEventListener("click",add)
+        let remove=document.getElementById("remove")
+        setTimeout(()=>{
+            remove.removeEventListener("click",add);
+        },3000);
+    </script>
+</body>
+</html>

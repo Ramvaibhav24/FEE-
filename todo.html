@@ -1,0 +1,228 @@
+Of course. Here is the same HTML and JavaScript with significantly improved styling using CSS.
+
+I've added classes to the dynamically created buttons in the JavaScript to target them specifically in the CSS. The layout now uses Flexbox for better alignment, and the overall design is cleaner and more modern.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stylish To-Do List</title>
+    <style>
+        /* General Resets and Font */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7fc;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Main Container */
+        #container {
+            width: 100%;
+            max-width: 600px;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Header Styling */
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        header h1 {
+            color: #4a47a3;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        /* Input Form Styling */
+        #form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        #todoInput {
+            flex-grow: 1; /* Takes up available space */
+            padding: 12px 15px;
+            font-size: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            transition: border-color 0.3s ease;
+        }
+
+        #todoInput:focus {
+            outline: none;
+            border-color: #706fd3;
+        }
+
+        #addbtn {
+            padding: 12px 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #fff;
+            background-color: #28a745;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        #addbtn:hover {
+            background-color: #218838;
+        }
+        
+        /* To-Do List Styling */
+        ul {
+            list-style-type: none;
+        }
+
+        li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            transition: box-shadow 0.3s ease;
+        }
+
+        li:hover {
+            box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+        }
+
+        li span {
+            flex-grow: 1;
+            margin-right: 15px;
+            font-size: 1.1rem;
+        }
+
+        .task-done {
+            text-decoration: line-through;
+            color: #888;
+        }
+        
+        /* Action Buttons Styling */
+        li .actions button {
+            padding: 8px 12px;
+            font-size: 0.9rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-left: 5px;
+            color: #fff;
+            font-weight: 500;
+            transition: opacity 0.3s ease;
+        }
+
+        li .actions button:hover {
+            opacity: 0.8;
+        }
+
+        .done-btn { background-color: #17a2b8; }
+        .edit-btn { background-color: #ffc107; }
+        .delete-btn { background-color: #dc3545; }
+
+    </style>
+</head>
+<body>
+    <div id="container">
+        <header>
+            <h1>TO-DO LIST</h1>
+        </header>
+
+        <div id="form">
+            <input type="text" id="todoInput" placeholder="Add a new task...">
+            <button id="addbtn">Add</button>
+        </div>
+
+        <ul id="todo"></ul>
+    </div>
+    
+    <script>
+        const input = document.getElementById("todoInput");
+        const addbtn = document.getElementById("addbtn");
+        const list = document.getElementById("todo");
+
+        // Function to add a task when the button is clicked
+        addbtn.onclick = () => {
+            const text = input.value.trim();
+            if (text === "") {
+                return; // Don't add empty tasks
+            }
+            addTodo(text);
+            input.value = "";
+            input.focus();
+        };
+
+        // Function to also add a task when 'Enter' is pressed
+        input.addEventListener('keyup', (event) => {
+            if (event.key === 'Enter') {
+                addbtn.onclick();
+            }
+        });
+
+        function addTodo(text) {
+            const li = document.createElement("li");
+            const span = document.createElement("span");
+            span.textContent = text;
+            
+            const actions = document.createElement("div");
+            actions.className = "actions"; // Add class for styling container
+
+            // Done Button
+            const donebtn = document.createElement("button");
+            donebtn.textContent = "Done";
+            donebtn.className = "done-btn"; // Add class for styling
+            donebtn.onclick = () => {
+                span.classList.toggle("task-done");
+            };
+
+            // Edit Button
+            const editBtn = document.createElement("button");
+            editBtn.textContent = "Edit";
+            editBtn.className = "edit-btn"; // Add class for styling
+            editBtn.onclick = () => {
+                const newText = prompt("Edit task", span.textContent);
+                if (newText && newText.trim() !== "") {
+                    span.textContent = newText.trim();
+                }
+            };
+
+            // Delete Button
+            const deleteBtn = document.createElement("button");
+            deleteBtn.textContent = "Delete";
+            deleteBtn.className = "delete-btn"; // Add class for styling
+            deleteBtn.onclick = () => {
+                li.remove();
+            };
+
+            actions.appendChild(donebtn);
+            actions.appendChild(editBtn);
+            actions.appendChild(deleteBtn);
+
+            li.appendChild(span);
+            li.appendChild(actions);
+
+            list.appendChild(li);
+        }
+    </script>
+</body>
+</html>
+```

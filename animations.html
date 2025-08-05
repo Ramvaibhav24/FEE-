@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing: border-box;
+        }
+        h1,h2{
+            text-align: center;
+        }
+        .main{
+            display:flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap:20px;
+            margin-bottom: 30px;;
+        }
+        .flexitems{
+            width: 150px;
+            height: 150px;
+            background-color: red;
+            color:aliceblue;
+            display:flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgb(7,7,7);
+            transition: background-color 0.5s;
+        }
+        .flexitems:hover{
+            background-color: black;
+        }
+        #sd{
+            animation: slideDown 5s ease-out;
+        }
+        #su{
+            animation: slideUp 5s ease-out;
+        }
+        #sl{
+            animation: slideLeft 5s ease-out;
+        }
+        #P:hover{
+            animation: pulse 1s ease-in-out infinite;
+        }
+        #ex{
+            animation : pulse 5s ease-in;
+        }
+        @keyframes slideDown{
+            from{transform: translateY(-100px);opacity: 0;}
+            to{transform: translateY(0); opacity: 1;}
+        }
+        @keyframes slideUp{
+            from{transform:translateY(100px);opacity:0;}
+            to{transform:translateY(0px);opacity:1;}
+        }
+        @keyframes slideLeft{
+            from{transform:translate(100px);opacity:0;}
+            to{transform:translate(0px);opacity:1;}
+        }
+        @keyframes pulse{
+            0%{transform:scale(1);opacity:1;}
+            100%{transform:scale(1.1);opacity:1;}
+        }
+    </style>
+</head>
+<body>
+    <h1>CSS ANIMATIONS</h1>
+    <h2>Entrances</h2>
+    <div class="main">
+        <div class="flexitems" id="sd">Slide Down</div>
+        <div class="flexitems" id="su">Slide Up</div>
+        <div class="flexitems" id="sl">Slide left</div>
+        <div class="flexitems" id="ex">Expand</div>
+        <div class="flexitems" id="fi">Fade in</div>
+        <div class="flexitems" id="en">Enterance</div>
+    </div>
+    <div class="main">
+        <div class="flexitems" id="P">pulse</div>
+        <div class="flexitems" id=""></div>
+        <div class="flexitems" id="3"></div>
+        <div class="flexitems" id="4">Expand</div>
+        <div class="flexitems" id="5">Fade in</div>
+        <div class="flexitems" id="6">Enterance</div>
+    </div>
+    
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Multi-step Form with Password Strength</title>
+  <style>
+    .step {
+      display: none;
+    }
+    .step.active {
+      display: block;
+    }
+    #strengthBarContainer {
+      width: 100%;
+      background-color: #ddd;
+      height: 10px;
+      border-radius: 5px;
+      margin-top: 5px;
+    }
+    #strengthBar {
+      height: 100%;
+      border-radius: 5px;
+      width: 0%;
+    }
+    .btns {
+      margin-top: 10px;
+    }
+    .btns button {
+      margin-right: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Multi-step Form</h2>
+  <div class="step active" id="step1">
+    <label for="name">Name:</label>
+    <input type="text" id="name" required />
+    <div class="btns">
+      <button onclick="nextStep(1)">Next</button>
+    </div>
+  </div>
+  <div class="step" id="step2">
+    <label for="phone">Phone Number:</label>
+    <input type="tel" id="phone" required />
+    <div class="btns">
+      <button onclick="prevStep(1)">Back</button>
+      <button onclick="nextStep(2)">Next</button>
+    </div>
+  </div>
+  <div class="step" id="step3">
+    <label for="address">Address:</label>
+    <input type="text" id="address" required />
+    <div class="btns">
+      <button onclick="prevStep(2)">Back</button>
+      <button onclick="nextStep(3)">Next</button>
+    </div>
+  </div>
+
+  <div class="step" id="step4">
+    <label for="userpassword">Password:</label>
+    <input type="password" id="userpassword" required />
+    <p id="passwordhint"></p>
+    <p id="passwordStrength">Weak</p>
+    <div id="strengthBarContainer">
+      <div id="strengthBar"></div>
+    </div>
+    <div class="btns">
+      <button onclick="prevStep(3)">Back</button>
+      <button onclick="submitForm()">Submit</button>
+    </div>
+  </div>
+
+  <div class="step" id="result">
+    <h3>Entered Details:</h3>
+    <p><strong>Name:</strong> <span id="displayName"></span></p>
+    <p><strong>Phone:</strong> <span id="displayPhone"></span></p>
+    <p><strong>Address:</strong> <span id="displayAddress"></span></p>
+    <p><strong>Password:</strong> <span id="displayPassword"></span></p>
+  </div>
+
+  <script>
+    const passwordInput = document.getElementById("userpassword");
+    const hint = document.getElementById("passwordhint");
+    const strength = document.getElementById("passwordStrength");
+    const strengthBar = document.getElementById("strengthBar");
+
+    function passwordStrength(pass) {
+      let score = 0;
+      if (pass.length >= 8) score++;
+      if (/[A-Z]/.test(pass)) score++;
+      if (/[0-9]/.test(pass)) score++;
+      if (/[\W]/.test(pass)) score++;
+
+      let barColor = "", barWidth = "";
+
+      if (score >= 4) {
+        strength.textContent = "Strong";
+        strength.style.color = "green";
+        hint.textContent = "Great password!";
+        hint.style.color = "green";
+        barColor = "green";
+        barWidth = "100%";
+      } else if (score === 3) {
+        strength.textContent = "Medium";
+        strength.style.color = "orange";
+        hint.textContent = "Could be stronger.";
+        hint.style.color = "orange";
+        barColor = "orange";
+        barWidth = "66%";
+      } else {
+        strength.textContent = "Weak";
+        strength.style.color = "red";
+        hint.textContent = pass.length < 8 ? "Too short!" : "Add uppercase, numbers, or symbols";
+        hint.style.color = "red";
+        barColor = "red";
+        barWidth = score === 2 ? "40%" : "20%";
+      }
+
+      strengthBar.style.width = barWidth;
+      strengthBar.style.backgroundColor = barColor;
+    }
+
+    passwordInput.addEventListener("input", () => {
+      passwordStrength(passwordInput.value);
+    });
+    function showStep(stepNumber) {
+      document.querySelectorAll(".step").forEach((el, index) => {
+        el.classList.remove("active");
+      });
+      document.getElementById("step" + stepNumber)?.classList.add("active");
+    }
+
+    function nextStep(current) {
+      showStep(current + 1);
+    }
+
+    function prevStep(current) {
+      showStep(current - 1);
+    }
+
+    function submitForm() {
+      document.querySelectorAll(".step").forEach((el) => el.classList.remove("active"));
+      document.getElementById("result").classList.add("active");
+      document.getElementById("displayName").textContent = document.getElementById("name").value;
+      document.getElementById("displayPhone").textContent = document.getElementById("phone").value;
+      document.getElementById("displayAddress").textContent = document.getElementById("address").value;
+      document.getElementById("displayPassword").textContent = document.getElementById("userpassword").value;
+    }
+  </script>
+</body>
+</html>
