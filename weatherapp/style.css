@@ -1,0 +1,9 @@
+#topcontainer{
+    background-color: rgb(27, 117, 61);
+    border-radius: 15px;
+}
+
+#cityDetails{
+    border: 1px solid black;
+    border-radius: 10px;
+}

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather by Kab</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container mt-5 d-flex flex-column align-items-center w-100 w-sm-75 w-md-50" id="topcontainer">
+    <h1>Weather App</h1>
+    <form class="d-flex flex-column flex-sm-row gap-2 mb-2 w-100">
+      <input type="text" class="form-control" id="cityName" placeholder="Enter City Name">
+      <button type="button" class="btn btn-primary" onclick="fetchWeather()">Search</button>
+    </form>
+  </div>
+
+  <div class="d-flex flex-column align-items-center mt-3 mx-auto mx-3 w-100 w-sm-75 w-md-50 d-none" id="cityDetails">
+  </div>
+
+  <div class="outputHeading d-flex justify-content-center mt-3 text-center px-2">
+    <h1>Weather Forecast for Next Five Days</h1>
+  </div>
+
+  <div class="d-flex flex-column flex-md-row flex-wrap justify-content-center gap-4 mt-5 mb-5 w-100 px-2" id="output">
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="indexScript.js"></script>
+</body>
+</html>

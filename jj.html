@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Horizontal Scroller</title>
+  <style>
+    .scroll-container {
+      width: 300px;              /* visible width */
+      border: 2px solid black;
+      white-space: nowrap;       /* keeps items in one line */
+      overflow-x: auto;          /* enables horizontal scrolling */
+      overflow-y: hidden;        /* prevents vertical scroll */
+    }
+
+    .item {
+      display: inline-block;     /* items appear side by side */
+      width: 150px;
+      height: 100px;
+      margin: 5px;
+      background: lightblue;
+      text-align: center;
+      line-height: 100px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h2>Horizontal Scroll Example</h2>
+  <div class="scroll-container">
+    <div class="item">1</div>
+    <div class="item">2</div>
+    <div class="item">3</div>
+    <div class="item">4</div>
+    <div class="item">5</div>
+    <div class="item">6</div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OMDB Calling</title>
+</head>
+<body>
+    <div id="content"></div>
+
+    <script>
+        const content = document.getElementById("content");
+        async function fetchMovies(){
+            const response = await fetch("http://www.omdbapi.com/?i=tt3896198&apikey=e938c0d3");
+            const data = await response.json();
+
+            console.log(data);
+            console.log(data.Title);
+            console.log(data.Year);
+            console.log(data.Rated);
+            console.log(data.Released);
+
+            content.innerHTML = `
+            <img src=${data.Poster}>
+            <p>${data.Title}</p>
+            <p>${data.Year}</p>
+            <p>${data.Rated}</p>
+            <p>${data.Released}</p>
+            `;
+        }
+
+        fetchMovies();
+    </script>
+</body>
+</html>

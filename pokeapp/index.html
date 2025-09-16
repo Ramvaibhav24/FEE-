@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Minimal Pokedex</title>
+  <style>
+    :root{font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;}
+    body{display:flex;min-height:100vh;align-items:center;justify-content:center;background:#f3f4f6;margin:0;padding:20px}
+    .card{background:#fff;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.08);padding:20px;width:360px}
+    .search{display:flex;gap:8px;margin-bottom:12px}
+    input{flex:1;padding:8px 10px;border:1px solid #e5e7eb;border-radius:8px;font-size:14px}
+    button{padding:8px 12px;border:none;border-radius:8px;background:#06b6d4;color:#042b2b;cursor:pointer}
+    .info{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center}
+    img{width:120px;height:120px;object-fit:contain}
+    .meta{font-size:14px}
+    .types span{display:inline-block;padding:4px 8px;border-radius:999px;margin-right:6px;background:#eef2ff;font-weight:600;font-size:12px}
+    .small{font-size:13px;color:#6b7280}
+    .error{color:#dc2626;margin-top:8px}
+    .loader{display:inline-block;font-size:13px;color:#374151}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h3 style="margin:0 0 12px 0">Pokedex</h3>
+    <div class="search">
+      <input id="q" placeholder="Enter name or id (e.g. pikachu or 25)" />
+      <button id="go">Search</button>
+    </div>
+
+    <div id="status" class="small"></div>
+    <div id="result" style="margin-top:12px;display:none">
+      <div class="info">
+        <img id="sprite" src="" alt="sprite" />
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:flex-start">
+            <div>
+              <div id="name" style="font-size:18px;font-weight:700"></div>
+              <div id="id" class="small"></div>
+            </div>
+            <div class="small types" id="types"></div>
+          </div>
+
+          <div style="margin-top:10px" class="meta">
+            <div class="small">Height: <span id="height"></span> | Weight: <span id="weight"></span></div>
+            <div style="margin-top:6px" class="small">Abilities: <span id="abilities"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="error" class="error"></div>
+  </div>
+
+  <script>
+    // Elements
+    const qEl = document.getElementById('q');
+    const goBtn = document.getElementById('go');
+    const status = document.getElementById('status');
+    const result = document.getElementById('result');
+    const errEl = document.getElementById('error');
+
+    const nameEl = document.getElementById('name');
+    const idEl = document.getElementById('id');
+    const typesEl = document.getElementById('types');
+    const spriteEl = document.getElementById('sprite');
+    const heightEl = document.getElementById('height');
+    const weightEl = document.getElementById('weight');
+    const abilitiesEl = document.getElementById('abilities');
+
+    function capitalize(str){
+      return str.charAt(0).toUpperCase() + str.slice(1);
+    }
+
+    // Fetch Pokémon
+    async function fetchPokemon(query){
+      try{
+        errEl.textContent = '';
+        result.style.display = 'none';
+        status.textContent = 'Loading...';
+
+        const res = await fetch('https://pokeapi.co/api/v2/pokemon/' + encodeURIComponent(query.toLowerCase()));
+        if(!res.ok) throw new Error('Not Found');
+        const data = await res.json();
+
+        // Fill UI
+        nameEl.textContent = capitalize(data.name);
+        idEl.textContent = `#${data.id}`;
+        typesEl.innerHTML = data.types
+          .map(t => `<span>${capitalize(t.type.name)}</span>`)
+          .join('');
+        spriteEl.src = data.sprites.front_default || 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/0.png';
+        heightEl.textContent = (data.height / 10) + ' m';
+        weightEl.textContent = (data.weight / 10) + ' kg';
+        abilitiesEl.textContent = data.abilities.map(a => capitalize(a.ability.name)).join(', ');
+
+        status.textContent = '';
+        result.style.display = '';
+      }catch(err){
+        result.style.display = 'none';
+        status.textContent = '';
+        errEl.textContent = 'Pokemon not found. Try a valid name or id.';
+      }
+    }
+
+    // Search button
+    goBtn.addEventListener('click', () => {
+      const q = qEl.value.trim();
+      if(!q) return errEl.textContent = 'Enter a name or id.';
+      fetchPokemon(q);
+    });
+
+    // Enter key
+    qEl.addEventListener('keydown', (e) => {
+      errEl.textContent = '';
+      if(e.key === 'Enter') goBtn.click();
+    });
+
+    // Starter example
+    qEl.value = 'pikachu';
+  </script>
+</body>
+</html>
